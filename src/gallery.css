@@ -385,3 +385,34 @@
 @media(prefers-reduced-motion:reduce){
   .room, .art-frame, .room-dialogue, .room-numbers { will-change:auto; }
 }
+
+.room, .art-frame, .room-dialogue, .room-numbers { will-change:auto; }
+
+@media(max-width:900px){
+  .person-room .person-dialogue.room-dialogue,
+  .journey-room .journey-dialogue.room-dialogue { font-size:clamp(16px,2.35vw,24px)!important; }
+  .room-numbers { top:max(12px,calc(env(safe-area-inset-top) + 8px)); }
+}
+
+@media(max-width:520px){
+  .room { height:100svh; }
+  .person-room .person-dialogue.room-dialogue,
+  .journey-room .journey-dialogue.room-dialogue {
+    display:block!important;
+    left:16px;
+    bottom:5%;
+    width:calc(100% - 32px)!important;
+    max-width:calc(100% - 32px);
+    font-size:clamp(16px,4.1vw,19px)!important;
+    line-height:1.35;
+  }
+  .person-room .person-dialogue.room-dialogue span,
+  .journey-room .journey-dialogue.room-dialogue span {
+    width:fit-content;
+    max-width:100%;
+    margin-bottom:.2em;
+    padding:.08em .22em;
+    background:rgba(238,234,221,.88);
+    color:#171712!important;
+  }
+}

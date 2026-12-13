@@ -38,7 +38,7 @@ app.innerHTML = `
       <div class="room-walls" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="entrance-art">
         <figure class="art-frame art-frame--hero">
-          <img src="/gallery/room-01-main.png" alt="Room 1 red illustrated cat artwork" />
+          <img src="gallery/room-01-main.png" alt="Room 1 red illustrated cat artwork" />
         </figure>
         <div class="light-column" aria-hidden="true"></div>
       </div>
@@ -49,8 +49,8 @@ app.innerHTML = `
     <section class="room person-room" id="person" aria-labelledby="person-title">
       <p class="room-number">ROOM 01 · THE PERSON</p>
       <div class="portrait-stage">
-        <figure class="art-frame art-frame--portrait"><img src="/gallery/room-02-main.png" alt="Room 2 orange illustrated cat artwork" /></figure>
-        <figure class="art-frame art-frame--small"><img src="/gallery/room-01-alt.jpg" alt="Room 1 alternate illustrated portrait" /></figure>
+        <figure class="art-frame art-frame--portrait"><img src="gallery/room-02-main.png" alt="Room 2 orange illustrated cat artwork" /></figure>
+        <figure class="art-frame art-frame--small"><img src="gallery/room-01-alt.jpg" alt="Room 1 alternate illustrated portrait" /></figure>
       </div>
       <h2 id="person-title" class="room-dialogue person-dialogue"><span>He hee hahahahaha...</span><span>You walked into this website of your own free will.</span><span>If you're my friend, well, I might have blackmailed you.</span><span>Whatever..</span></h2>
       <p class="room-caption person-dialogue">If you're my friend, well, I might have blackmailed you.<br>Whatever…</p>
@@ -58,8 +58,8 @@ app.innerHTML = `
     </section>
 
     <section class="room journey-room" id="journey" aria-labelledby="journey-title">
-      <figure class="art-frame art-frame--journey"><img src="/gallery/room-03-main.jpg" alt="Room 3 cat in a grassy landscape" /></figure>
-      <figure class="art-frame room-03-alt"><img src="/gallery/room-03-alt.jpg" alt="Room 3 colorful painted portrait" /></figure>
+      <figure class="art-frame art-frame--journey"><img src="gallery/room-03-main.jpg" alt="Room 3 cat in a grassy landscape" /></figure>
+      <figure class="art-frame room-03-alt"><img src="gallery/room-03-alt.jpg" alt="Room 3 colorful painted portrait" /></figure>
       <h2 id="journey-title" class="room-dialogue journey-dialogue"><span>But you can't leave until I command you to.</span><span>That's what I'd like to say, but surely</span><span>your computer has an escape button...</span></h2>
       <p class="room-caption journey-dialogue">That's what I'd like to say, but surely<br>your computer has an escape button…</p>
     </section>
@@ -67,9 +67,9 @@ app.innerHTML = `
     <section class="room mind-room" id="mind" aria-labelledby="mind-title">
       <p class="room-number">ROOM 03 · THE CREATIVE MIND</p>
       <div class="mind-grid">
-        <figure class="art-frame art-frame--drawing"><img src="/gallery/room-04-main.jpg" alt="Room 4 colorful illustrated portrait" /></figure>
-        <figure class="art-frame art-frame--ink"><img src="/gallery/personal-portrait-sketch.jpg" alt="Ink portrait drawing" /></figure>
-        <figure class="art-frame art-frame--flower"><img src="/gallery/personal-flowers.jpg" alt="Bright flower photograph" /></figure>
+        <figure class="art-frame art-frame--drawing"><img src="gallery/room-04-main.jpg" alt="Room 4 colorful illustrated portrait" /></figure>
+        <figure class="art-frame art-frame--ink"><img src="gallery/personal-portrait-sketch.jpg" alt="Ink portrait drawing" /></figure>
+        <figure class="art-frame art-frame--flower"><img src="gallery/personal-flowers.jpg" alt="Bright flower photograph" /></figure>
       </div>
       <h2 id="mind-title" class="room-dialogue mind-dialogue"><span>Please, please don't leave me.</span></h2>
     </section>
@@ -77,8 +77,8 @@ app.innerHTML = `
     <section class="room architect-room" id="architect" aria-labelledby="architect-title">
       <p class="room-number">ROOM 04 · THE ARCHITECT</p>
       <div class="blueprint-grid" aria-hidden="true"></div>
-      <figure class="art-frame art-frame--structure"><img src="/gallery/02.jpg" alt="Architectural or structural visual study" /></figure>
-      <figure class="art-frame art-frame--detail"><img src="/gallery/03.jpg" alt="Artistic detail study" /></figure>
+      <figure class="art-frame art-frame--structure"><img src="gallery/02.jpg" alt="Architectural or structural visual study" /></figure>
+      <figure class="art-frame art-frame--detail"><img src="gallery/03.jpg" alt="Artistic detail study" /></figure>
       <h2 id="architect-title" class="room-dialogue"><span>Please, please</span><em>don't leave me.</em></h2>
       <p class="room-caption architect-dialogue">Civil engineering · form · structure · light<br>Where imagination learns to stand.</p>
       <span class="dimension dimension-x">X 14.20</span>
@@ -87,14 +87,18 @@ app.innerHTML = `
 
     <section class="room unknown-room" id="unknown" aria-labelledby="unknown-title">
       <p class="room-number">ROOM 05 · THE UNKNOWN</p>
-      <figure class="art-frame art-frame--unknown"><img src="/gallery/room-05-main.png" alt="Room 5 red illustrated portrait" /></figure>
-      <figure class="art-frame room-05-alt"><img src="/gallery/room-05-alt.jpg" alt="Room 5 crying pixel cat artwork" /></figure>
+      <figure class="art-frame art-frame--unknown"><img src="gallery/room-05-main.png" alt="Room 5 red illustrated portrait" /></figure>
+      <figure class="art-frame room-05-alt"><img src="gallery/room-05-alt.jpg" alt="Room 5 crying pixel cat artwork" /></figure>
       <div class="unknown-orbit" aria-hidden="true"></div>
       <h2 id="unknown-title" class="room-dialogue unknown-dialogue"><span>Rula ke gaya ishq tera...</span></h2>
       <p class="room-signature">— Nilabh RJ</p>
     </section>
   </main>
 `
+app.querySelectorAll<HTMLImageElement>('img[src^="/gallery/"]').forEach((image) => {
+  image.src = `.${image.getAttribute('src')}`
+})
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const loader = document.querySelector<HTMLElement>('.gallery-loader')!
